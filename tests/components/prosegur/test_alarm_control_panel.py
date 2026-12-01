@@ -8,15 +8,13 @@ import pytest
 
 from homeassistant.components.alarm_control_panel import (
     DOMAIN as ALARM_DOMAIN,
+    AlarmControlPanelService,
     AlarmControlPanelState,
 )
 from homeassistant.const import (
     ATTR_ENTITY_ID,
     ATTR_FRIENDLY_NAME,
     ATTR_SUPPORTED_FEATURES,
-    SERVICE_ALARM_ARM_AWAY,
-    SERVICE_ALARM_ARM_HOME,
-    SERVICE_ALARM_DISARM,
     STATE_UNAVAILABLE,
 )
 from homeassistant.core import HomeAssistant
@@ -93,13 +91,21 @@ async def test_connection_error(
 @pytest.mark.parametrize(
     ("code", "alarm_service", "alarm_state"),
     [
-        (Status.ARMED, SERVICE_ALARM_ARM_AWAY, AlarmControlPanelState.ARMED_AWAY),
+        (
+            Status.ARMED,
+            AlarmControlPanelService.ARM_AWAY,
+            AlarmControlPanelState.ARMED_AWAY,
+        ),
         (
             Status.PARTIALLY,
-            SERVICE_ALARM_ARM_HOME,
+            AlarmControlPanelService.ARM_HOME,
             AlarmControlPanelState.ARMED_HOME,
         ),
-        (Status.DISARMED, SERVICE_ALARM_DISARM, AlarmControlPanelState.DISARMED),
+        (
+            Status.DISARMED,
+            AlarmControlPanelService.DISARM,
+            AlarmControlPanelState.DISARMED,
+        ),
     ],
 )
 async def test_arm(
