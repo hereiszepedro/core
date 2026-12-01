@@ -20,7 +20,7 @@ from homeassistant.components.alarm_control_panel import (
     AlarmControlPanelState,
 )
 from homeassistant.components.manual_mqtt.alarm_control_panel import ManualMQTTAlarm
-from homeassistant.const import ATTR_ENTITY_ID
+from homeassistant.const import TargetKey
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_component import DATA_INSTANCES
@@ -112,7 +112,7 @@ async def test_no_pending(
         alarm_control_panel.DOMAIN,
         service,
         {
-            ATTR_ENTITY_ID: "alarm_control_panel.test",
+            TargetKey.ENTITY_ID: "alarm_control_panel.test",
             AlarmControlPanelServiceArgument.CODE: CODE,
         },
         blocking=True,
@@ -167,7 +167,7 @@ async def test_no_pending_when_code_not_req(
         alarm_control_panel.DOMAIN,
         service,
         {
-            ATTR_ENTITY_ID: "alarm_control_panel.test",
+            TargetKey.ENTITY_ID: "alarm_control_panel.test",
             AlarmControlPanelServiceArgument.CODE: CODE,
         },
         blocking=True,
@@ -221,7 +221,7 @@ async def test_with_pending(
         alarm_control_panel.DOMAIN,
         service,
         {
-            ATTR_ENTITY_ID: "alarm_control_panel.test",
+            TargetKey.ENTITY_ID: "alarm_control_panel.test",
             AlarmControlPanelServiceArgument.CODE: CODE,
         },
         blocking=True,
@@ -248,7 +248,7 @@ async def test_with_pending(
         alarm_control_panel.DOMAIN,
         service,
         {
-            ATTR_ENTITY_ID: "alarm_control_panel.test",
+            TargetKey.ENTITY_ID: "alarm_control_panel.test",
             AlarmControlPanelServiceArgument.CODE: CODE,
         },
         blocking=True,
@@ -303,7 +303,7 @@ async def test_with_invalid_code(
             alarm_control_panel.DOMAIN,
             service,
             {
-                ATTR_ENTITY_ID: "alarm_control_panel.test",
+                TargetKey.ENTITY_ID: "alarm_control_panel.test",
                 AlarmControlPanelServiceArgument.CODE: f"{CODE}2",
             },
             blocking=True,
@@ -357,7 +357,7 @@ async def test_with_template_code(
         alarm_control_panel.DOMAIN,
         service,
         {
-            ATTR_ENTITY_ID: "alarm_control_panel.test",
+            TargetKey.ENTITY_ID: "alarm_control_panel.test",
             AlarmControlPanelServiceArgument.CODE: "abc",
         },
         blocking=True,
@@ -409,7 +409,7 @@ async def test_with_specific_pending(
         alarm_control_panel.DOMAIN,
         service,
         {
-            ATTR_ENTITY_ID: "alarm_control_panel.test",
+            TargetKey.ENTITY_ID: "alarm_control_panel.test",
             AlarmControlPanelServiceArgument.CODE: "1234",
         },
         blocking=True,
